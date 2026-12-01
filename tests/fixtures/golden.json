@@ -1,0 +1,206 @@
+{
+  "n": 50,
+  "model_version": "churn-gb-1.0.0",
+  "items": [
+    {
+      "row_index": 353,
+      "probability": 0.19251368814925607
+    },
+    {
+      "row_index": 864,
+      "probability": 0.37761799911546334
+    },
+    {
+      "row_index": 1310,
+      "probability": 0.016432079979947358
+    },
+    {
+      "row_index": 192,
+      "probability": 0.6032807188130699
+    },
+    {
+      "row_index": 782,
+      "probability": 0.03908366825922724
+    },
+    {
+      "row_index": 529,
+      "probability": 0.017392566761606335
+    },
+    {
+      "row_index": 261,
+      "probability": 0.07039645807695045
+    },
+    {
+      "row_index": 67,
+      "probability": 0.20420832665980662
+    },
+    {
+      "row_index": 1063,
+      "probability": 0.1533084267553045
+    },
+    {
+      "row_index": 51,
+      "probability": 0.8780943088050333
+    },
+    {
+      "row_index": 231,
+      "probability": 0.5523663970924323
+    },
+    {
+      "row_index": 309,
+      "probability": 0.11745078896286228
+    },
+    {
+      "row_index": 1048,
+      "probability": 0.7234196437361257
+    },
+    {
+      "row_index": 1077,
+      "probability": 0.09051950594099832
+    },
+    {
+      "row_index": 471,
+      "probability": 0.14977723191980774
+    },
+    {
+      "row_index": 852,
+      "probability": 0.39322642056697793
+    },
+    {
+      "row_index": 817,
+      "probability": 0.4983138158202487
+    },
+    {
+      "row_index": 485,
+      "probability": 0.03039262848191011
+    },
+    {
+      "row_index": 1250,
+      "probability": 0.6025404168263907
+    },
+    {
+      "row_index": 599,
+      "probability": 0.038593307881444015
+    },
+    {
+      "row_index": 451,
+      "probability": 0.12239967381125637
+    },
+    {
+      "row_index": 818,
+      "probability": 0.561582044968366
+    },
+    {
+      "row_index": 477,
+      "probability": 0.2813223070551314
+    },
+    {
+      "row_index": 70,
+      "probability": 0.01245318298878594
+    },
+    {
+      "row_index": 1227,
+      "probability": 0.03179322440072505
+    },
+    {
+      "row_index": 796,
+      "probability": 0.06885302517755039
+    },
+    {
+      "row_index": 1101,
+      "probability": 0.37276010349042066
+    },
+    {
+      "row_index": 930,
+      "probability": 0.08955668463743607
+    },
+    {
+      "row_index": 486,
+      "probability": 0.021106970226484043
+    },
+    {
+      "row_index": 598,
+      "probability": 0.36644820618037394
+    },
+    {
+      "row_index": 430,
+      "probability": 0.028777814151972208
+    },
+    {
+      "row_index": 1347,
+      "probability": 0.37261992537958805
+    },
+    {
+      "row_index": 946,
+      "probability": 0.1706276701917486
+    },
+    {
+      "row_index": 1172,
+      "probability": 0.5582176570572516
+    },
+    {
+      "row_index": 78,
+      "probability": 0.17090276893381037
+    },
+    {
+      "row_index": 665,
+      "probability": 0.12581629680334014
+    },
+    {
+      "row_index": 660,
+      "probability": 0.12621933976136512
+    },
+    {
+      "row_index": 560,
+      "probability": 0.13644719557690577
+    },
+    {
+      "row_index": 237,
+      "probability": 0.3471836012269753
+    },
+    {
+      "row_index": 29,
+      "probability": 0.7621564629250773
+    },
+    {
+      "row_index": 1272,
+      "probability": 0.06446647824610713
+    },
+    {
+      "row_index": 1229,
+      "probability": 0.565651657659558
+    },
+    {
+      "row_index": 1050,
+      "probability": 0.05049407951103319
+    },
+    {
+      "row_index": 316,
+      "probability": 0.10372294317107957
+    },
+    {
+      "row_index": 1246,
+      "probability": 0.3608730727060912
+    },
+    {
+      "row_index": 367,
+      "probability": 0.057419283627665615
+    },
+    {
+      "row_index": 49,
+      "probability": 0.2968840161623682
+    },
+    {
+      "row_index": 1247,
+      "probability": 0.16932242615853021
+    },
+    {
+      "row_index": 888,
+      "probability": 0.39950938309097384
+    },
+    {
+      "row_index": 494,
+      "probability": 0.01793841973807982
+    }
+  ]
+}

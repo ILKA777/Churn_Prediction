@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# venv
+.venv/
+venv/
+env/
+
+# артефакты
+artifacts/
+*.joblib
+
+# ОС
+.DS_Store
+Thumbs.db
+desktop.ini

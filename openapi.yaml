@@ -1,0 +1,232 @@
+openapi: 3.0.3
+info:
+  title: Churn Prediction API
+  version: 1.0.0
+  description: 'Оценивает вероятность ухода клиента телеком-оператора и относит его
+    к группе риска. Целевая задержка p95 < 200 мс (цель SLA, не измерение). Версионирование:
+    MAJOR — несовместимые изменения контракта, MINOR — новые эндпоинты/поля, PATCH
+    — исправления.'
+servers:
+- url: http://localhost:8000
+  description: Локальный запуск
+paths:
+  /v1/predict:
+    post:
+      summary: Прогноз оттока для одного клиента
+      operationId: predictChurn
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerFeatures'
+      responses:
+        '200':
+          description: Прогноз
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PredictionResponse'
+        '422':
+          description: 'Нарушена схема входа: неизвестное значение, выход за диапазон,
+            нет обязательного поля'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Модель не загружена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Внутренняя ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health:
+    get:
+      summary: Проверка живости сервиса
+      operationId: health
+      responses:
+        '200':
+          description: Сервис работает
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    CustomerFeatures:
+      type: object
+      required:
+      - gender
+      - SeniorCitizen
+      - Partner
+      - Dependents
+      - tenure
+      - PhoneService
+      - MultipleLines
+      - InternetService
+      - OnlineSecurity
+      - OnlineBackup
+      - DeviceProtection
+      - TechSupport
+      - StreamingTV
+      - StreamingMovies
+      - Contract
+      - PaperlessBilling
+      - PaymentMethod
+      - MonthlyCharges
+      - TotalCharges
+      additionalProperties: false
+      properties:
+        customer_id:
+          type: string
+          description: Необязательный ID для трассировки; в модель не передаётся
+        gender:
+          type: string
+          enum:
+          - Female
+          - Male
+        SeniorCitizen:
+          type: integer
+          enum:
+          - 0
+          - 1
+          description: 1 — пенсионер
+        Partner:
+          type: string
+          enum:
+          - 'No'
+          - 'Yes'
+        Dependents:
+          type: string
+          enum:
+          - 'No'
+          - 'Yes'
+        tenure:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Месяцев обслуживания
+        PhoneService:
+          type: string
+          enum:
+          - 'No'
+          - 'Yes'
+        MultipleLines:
+          type: string
+          enum:
+          - 'No'
+          - No phone service
+          - 'Yes'
+        InternetService:
+          type: string
+          enum:
+          - DSL
+          - Fiber optic
+          - 'No'
+        OnlineSecurity:
+          type: string
+          enum:
+          - 'No'
+          - No internet service
+          - 'Yes'
+        OnlineBackup:
+          type: string
+          enum:
+          - 'No'
+          - No internet service
+          - 'Yes'
+        DeviceProtection:
+          type: string
+          enum:
+          - 'No'
+          - No internet service
+          - 'Yes'
+        TechSupport:
+          type: string
+          enum:
+          - 'No'
+          - No internet service
+          - 'Yes'
+        StreamingTV:
+          type: string
+          enum:
+          - 'No'
+          - No internet service
+          - 'Yes'
+        StreamingMovies:
+          type: string
+          enum:
+          - 'No'
+          - No internet service
+          - 'Yes'
+        Contract:
+          type: string
+          enum:
+          - Month-to-month
+          - One year
+          - Two year
+        PaperlessBilling:
+          type: string
+          enum:
+          - 'No'
+          - 'Yes'
+        PaymentMethod:
+          type: string
+          enum:
+          - Bank transfer (automatic)
+          - Credit card (automatic)
+          - Electronic check
+          - Mailed check
+        MonthlyCharges:
+          type: number
+          minimum: 0
+          description: Ежемесячный платёж
+        TotalCharges:
+          type: number
+          minimum: 0
+          description: Накопленный платёж; 0 для клиентов с tenure = 0
+    PredictionResponse:
+      type: object
+      required:
+      - churn_probability
+      - risk_level
+      - model_version
+      properties:
+        customer_id:
+          type: string
+        churn_probability:
+          type: number
+          minimum: 0
+          maximum: 1
+        risk_level:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          description: low < 0.3 <= medium < 0.6 <= high (стартовые границы)
+        model_version:
+          type: string
+          example: churn-lr-0.1.0
+    Health:
+      type: object
+      required:
+      - status
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+    Error:
+      type: object
+      required:
+      - detail
+      properties:
+        detail:
+          type: string
