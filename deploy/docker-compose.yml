@@ -1,0 +1,37 @@
+# Учебный пароль базы. Для реального контура его заменяют секретом.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://churn:learn123@db:5432/ml_service_logs
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthcheck')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ml_service_logs
+      POSTGRES_USER: churn
+      POSTGRES_PASSWORD: learn123
+    ports:
+      - "5432:5432"
+    volumes:
+      - churn_logs:/var/lib/postgresql/data
+      - ./sql/001_request_logs.sql:/docker-entrypoint-initdb.d/001_request_logs.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U churn -d ml_service_logs"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  churn_logs:

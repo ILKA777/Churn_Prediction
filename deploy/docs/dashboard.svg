@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+  <rect width="1100" height="760" fill="#f4f1ea"/>
+  <text x="550" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#1f2430">Эскиз дашборда: сервис оттока</text>
+  <text x="550" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5c6570">Три блока. Линии условные и показывают состав экрана, а не снятый прод.</text>
+
+  <g font-family="Georgia, serif">
+    <rect x="28" y="96" width="36" height="180" rx="8" fill="#2f5f98"/>
+    <text x="46" y="196" fill="#fff" font-size="14" transform="rotate(-90 46 196)" text-anchor="middle">Инфраструктура</text>
+    <rect x="76" y="96" width="490" height="180" rx="12" fill="#fff"/>
+    <text x="96" y="124" font-size="15" fill="#1f2430">p95 latency — последний час, порог SLA 200 мс</text>
+    <polyline fill="none" stroke="#2f5f98" stroke-width="2.5" points="100,220 140,200 180,210 220,170 260,190 300,160 340,185 380,150 420,175 460,155 500,168 540,145"/>
+    <line x1="100" y1="188" x2="540" y2="188" stroke="#c45c4a" stroke-dasharray="4 4"/>
+    <rect x="580" y="96" width="490" height="180" rx="12" fill="#fff"/>
+    <text x="600" y="124" font-size="15" fill="#1f2430">error rate — последние 10 минут</text>
+    <text x="825" y="200" text-anchor="middle" font-size="42" fill="#2f5f98">0.4%</text>
+    <text x="825" y="230" text-anchor="middle" font-size="13" fill="#5c6570">зелёный до 2%, откат после 5%</text>
+
+    <rect x="28" y="292" width="36" height="180" rx="8" fill="#b86a2a"/>
+    <text x="46" y="392" fill="#fff" font-size="14" transform="rotate(-90 46 392)" text-anchor="middle">Продукт</text>
+    <rect x="76" y="292" width="490" height="180" rx="12" fill="#fff"/>
+    <text x="96" y="320" font-size="15" fill="#1f2430">Запросы POST /v1/predict в минуту — сутки</text>
+    <polyline fill="none" stroke="#b86a2a" stroke-width="2.5" points="100,420 150,390 200,400 250,360 300,380 350,340 400,370 450,350 500,330 540,355"/>
+    <rect x="580" y="292" width="490" height="180" rx="12" fill="#fff"/>
+    <text x="600" y="320" font-size="15" fill="#1f2430">Доля high — неделя, база holdout 13.7%</text>
+    <polyline fill="none" stroke="#b86a2a" stroke-width="2.5" points="610,420 660,400 710,410 760,370 810,390 860,360 910,385 960,350 1020,370"/>
+    <line x1="610" y1="400" x2="1030" y2="400" stroke="#8a8175" stroke-dasharray="4 4"/>
+
+    <rect x="28" y="488" width="36" height="180" rx="8" fill="#2f7d64"/>
+    <text x="46" y="588" fill="#fff" font-size="14" transform="rotate(-90 46 588)" text-anchor="middle">Модель</text>
+    <rect x="76" y="488" width="490" height="180" rx="12" fill="#fff"/>
+    <text x="96" y="516" font-size="15" fill="#1f2430">Распределение probability — день</text>
+    <g fill="#3d9a80">
+      <rect x="110" y="600" width="28" height="30"/><rect x="148" y="575" width="28" height="55"/>
+      <rect x="186" y="545" width="28" height="85"/><rect x="224" y="560" width="28" height="70"/>
+      <rect x="262" y="585" width="28" height="45"/><rect x="300" y="530" width="28" height="100"/>
+      <rect x="338" y="500" width="28" height="130"/><rect x="376" y="545" width="28" height="85"/>
+      <rect x="414" y="575" width="28" height="55"/><rect x="452" y="590" width="28" height="40"/>
+    </g>
+    <rect x="580" y="488" width="490" height="180" rx="12" fill="#fff"/>
+    <text x="600" y="516" font-size="15" fill="#1f2430">Доля high среди пенсионеров — база 24.3%</text>
+    <polyline fill="none" stroke="#2f7d64" stroke-width="2.5" points="610,600 670,560 730,580 790,540 850,590 910,550 970,570 1030,530"/>
+    <line x1="610" y1="575" x2="1030" y2="575" stroke="#8a8175" stroke-dasharray="4 4"/>
+  </g>
+  <text x="550" y="710" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5c6570">Пороги и действия — в monitoring.md. Сдвиг входа и недельный recall запускают переобучение.</text>
+  <text x="550" y="732" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#8a8175">Базы: holdout churn-gb-1.0.0, n = 1409</text>
+</svg>
