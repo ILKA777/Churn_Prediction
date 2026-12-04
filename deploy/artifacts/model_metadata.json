@@ -1,0 +1,140 @@
+{
+  "model_version": "churn-gb-1.0.0",
+  "api_version": "1.1.0",
+  "classifier": "GradientBoostingClassifier",
+  "classifier_parameters": {
+    "n_estimators": 200,
+    "learning_rate": 0.05,
+    "max_depth": 2,
+    "random_state": 42
+  },
+  "n_features": 19,
+  "features": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "numeric_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "target_mapping": {
+    "No": 0,
+    "Yes": 1
+  },
+  "positive_class": 1,
+  "classification_threshold": 0.5,
+  "risk_thresholds": {
+    "medium_min": 0.3,
+    "high_min": 0.6
+  },
+  "selection_metric": "average_precision",
+  "sklearn_version": "1.9.1",
+  "trained_on": "train_only",
+  "split_seed": 42,
+  "split_sizes": {
+    "train": 4225,
+    "validation": 1409,
+    "holdout": 1409
+  },
+  "validation_metrics": {
+    "AP": 0.6439720966845741,
+    "ROC_AUC": 0.8385310909607585,
+    "precision_at_0_50": 0.6643109540636042,
+    "recall_at_0_50": 0.5026737967914439,
+    "f1_at_0_50": 0.5722983257229832
+  },
+  "holdout_metrics": {
+    "clients": 1409,
+    "AP": 0.6653972719155632,
+    "ROC_AUC": 0.8451329148260095,
+    "precision_at_0_50": 0.6666666666666666,
+    "recall_at_0_50": 0.5080213903743316,
+    "f1_at_0_50": 0.5766312594840668,
+    "recall_at_0_30": 0.7727272727272727,
+    "precision_at_0_30": 0.5351851851851852,
+    "precision_at_0_60": 0.7461139896373057,
+    "recall_at_0_60": 0.3850267379679144,
+    "share_low": 0.6167494677075941,
+    "share_medium": 0.24627395315826828,
+    "share_high": 0.1369765791341377
+  },
+  "training_ranges": {
+    "tenure": {
+      "min": 0.0,
+      "max": 72.0
+    },
+    "MonthlyCharges": {
+      "min": 18.4,
+      "max": 118.75
+    },
+    "TotalCharges": {
+      "min": 0.0,
+      "max": 8684.8
+    }
+  },
+  "baseline_input_shares": {
+    "Contract": {
+      "Month-to-month": 0.550533,
+      "Two year": 0.244734,
+      "One year": 0.204734
+    },
+    "InternetService": {
+      "Fiber optic": 0.436213,
+      "DSL": 0.348876,
+      "No": 0.214911
+    },
+    "SeniorCitizen": {
+      "0": 0.83645,
+      "1": 0.16355
+    },
+    "PaymentMethod": {
+      "Electronic check": 0.333728,
+      "Mailed check": 0.231953,
+      "Bank transfer (automatic)": 0.219172,
+      "Credit card (automatic)": 0.215148
+    }
+  },
+  "baseline_senior_high_rate": 0.243243,
+  "known_weaknesses": [
+    "Recall на Two year при пороге 0.30 близок к нулю: лояльный сегмент не попадает в обзвон.",
+    "У SeniorCitizen ниже ROC-AUC и выше доля high: пенсионерам чаще назначают звонок.",
+    "Контракт API пускает tenure до 100 и платежи без верхней границы, а scaler видел tenure 0..72.",
+    "Метки оттока приходят с задержкой до месяца, на canary recall в ту же минуту не виден."
+  ]
+}
