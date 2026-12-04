@@ -1,0 +1,20 @@
+feature,type,allowed
+gender,string (enum),Female | Male
+SeniorCitizen,integer,0 | 1
+Partner,string (enum),No | Yes
+Dependents,string (enum),No | Yes
+tenure,integer,0 … 72
+PhoneService,string (enum),No | Yes
+MultipleLines,string (enum),No | No phone service | Yes
+InternetService,string (enum),DSL | Fiber optic | No
+OnlineSecurity,string (enum),No | No internet service | Yes
+OnlineBackup,string (enum),No | No internet service | Yes
+DeviceProtection,string (enum),No | No internet service | Yes
+TechSupport,string (enum),No | No internet service | Yes
+StreamingTV,string (enum),No | No internet service | Yes
+StreamingMovies,string (enum),No | No internet service | Yes
+Contract,string (enum),Month-to-month | One year | Two year
+PaperlessBilling,string (enum),No | Yes
+PaymentMethod,string (enum),Bank transfer (automatic) | Credit card (automatic) | Electronic check | Mailed check
+MonthlyCharges,number,18.25 … 118.75
+TotalCharges,number,0.00 … 8684.80
